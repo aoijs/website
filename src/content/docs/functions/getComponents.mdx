@@ -1,0 +1,34 @@
+---
+title: $getComponents
+description: $getComponents returns the components of a message as JSON.
+id: getComponents
+---
+
+`$getComponents` returns the components of a message as a JSON string.
+It errors if the channel or message is invalid, or if the message
+does not contain any components.
+
+## Usage
+
+```aoi
+$getComponents[channelID?;messageID?]
+```
+
+## Parameters
+
+| Field      | Type                                                                                              | Description                       | Required |
+| ---------- | ------------------------------------------------------------------------------------------------- | --------------------------------- | :------: |
+| channelID? | [number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) | The channel ID of where the message is. |  false   |
+| messageID? | [number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) | The ID of the message.            |  false   |
+
+## Example(s)
+
+This returns the components of the given message as JSON
+(the target message must contain components, e.g. buttons):
+
+```js
+client.command({
+    name: "getComponents",
+    code: `$getComponents[$channelID;123456789012345678]`
+});
+```
